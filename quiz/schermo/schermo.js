@@ -16,8 +16,7 @@
   }
 
   function costruisci(q) {
-    var n = numero(d);
-    $('num').textContent = (q.sondaggio ? 'Sondaggio' : 'Domanda') + (n ? ' ' + n : '');
+    $('num').textContent = q.sondaggio ? 'Sondaggio' : 'Domanda';
     $('domanda').textContent = q.testo;
     $('qr').src = 'qr/' + d + '.png';
     var box = $('barre'); box.textContent = ''; box.classList.remove('rivelata');
