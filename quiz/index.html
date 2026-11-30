@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://gmhmxybqmkcmnbjdnslz.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Quiz · Pro Farmer</title>
+<meta name="theme-color" content="#242320">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+/* Quiz dal vivo, la pagina del telefono (30/11/2026). Si apre dal QR proiettato:
+   ?d=<domanda>. Le risposte vanno alla funzione Supabase «quiz». Anonimo: solo un codice a caso del telefono. */
+@font-face{font-family:Inter;src:url(../assets/font/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/font/inter-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/font/inter-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
+:root{--grafite:#242320;--grafite2:#35332F;--arancio:#F7941D;--carta:#fff;--chiaro:#E8E2DA;--tenue:#9A948C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--grafite);color:var(--carta);
+  font:400 17px/1.45 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+header img{height:30px;width:auto}
+header span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--arancio)}
+h1{font-size:clamp(24px,7vw,32px);line-height:1.2;font-weight:800;margin:0 0 24px;text-wrap:balance}
+.opzioni{display:grid;gap:12px}
+button.op{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 16px;border-radius:16px;
+  border:2px solid #57534D;background:var(--grafite2);color:var(--carta);font-family:inherit;font-weight:600;font-size:19px;line-height:1.25;text-align:left;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+button.op:active{transform:scale(.98)}
+button.op .l{flex:none;width:38px;height:38px;border-radius:50%;background:var(--arancio);color:var(--grafite);display:grid;place-items:center;font-weight:800;font-size:18px}
+button.op.scelta{background:var(--arancio);border-color:var(--arancio);color:var(--grafite)}
+button.op.scelta .l{background:var(--grafite);color:var(--arancio)}
+button.op:disabled{cursor:default}
+.stato{margin-top:22px;min-height:56px;font-size:16px;color:var(--chiaro)}
+.stato b{color:var(--carta)}
+.ok{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--carta)}
+.ok i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#2E7D4F;display:grid;place-items:center;font-size:16px}
+.nota{margin-top:auto;padding-top:28px;font-size:12px;color:var(--tenue)}
+.avviso{background:var(--grafite2);border-radius:16px;padding:18px;font-size:17px;color:var(--chiaro)}
+@media (prefers-reduced-motion:reduce){button.op{transition:none}}
+</style>
+</head>
+<body>
+<header><img src="../assets/pf_bianco.png" alt="Pro Farmer"><span>Quiz dal vivo</span></header>
+<main id="app"><p class="avviso">Carico la domanda…</p></main>
+<p class="nota">Risposta anonima: non chiediamo nome né telefono.</p>
+<script src="quiz.js?v=1"></script>
+</body>
+</html>

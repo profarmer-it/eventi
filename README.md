@@ -79,3 +79,17 @@ connettore Google Drive e importa ogni mattina verso le 7:40 (attività pianific
 «Eventi · aggiorna iscritti del 2/12» sul Mac, con l'app Claude aperta) o quando
 Giulio dice «aggiorna il 2/12». Il
 cruscotto dice quando è stato l'ultimo import.
+
+## Quiz dal vivo: `/quiz/` (dal 30/11/2026)
+
+Domande proiettate con il QR, il pubblico risponde dal telefono, lo schermo mostra
+le risposte che arrivano. `quiz/?d=<id>` è la pagina del telefono, `quiz/schermo/?d=<id>`
+quella del proiettore (spazio = risposta giusta, ← → = domanda prima/dopo, F = schermo
+intero), `quiz/schermo/qr/<id>.png` i QR (si rifanno con python `qrcode` e si
+rileggono). Dati: tabelle `quiz_domande` e `quiz_voti` (`93-quiz-dal-vivo.sql`),
+funzione Supabase `quiz` (sorgente in
+`piùLact/Riposa interno/integrazioni/supabase/functions/quiz/`), voti anonimi (un
+codice a caso del telefono). Ogni domanda ha la sua finestra (`aperta_dal`,
+`chiusa_dal`); le copie `prova-…` sono sempre aperte per provare. Primo uso: la serata
+del 2/12 con Embryovet (`pf-2dic-1…5`, presentazione in
+`Eventi/Serata Mammella Embryovet 2026-12-02/presentazione/`).
