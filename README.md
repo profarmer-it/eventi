@@ -91,5 +91,5 @@ funzione Supabase `quiz` (sorgente in
 `piùLact/Riposa interno/integrazioni/supabase/functions/quiz/`), voti anonimi (un
 codice a caso del telefono). Ogni domanda ha la sua finestra (`aperta_dal`,
 `chiusa_dal`); le copie `prova-…` sono sempre aperte per provare. Primo uso: la serata
-del 2/12 con Embryovet (`pf-2dic-1…5`, presentazione in
+del 2/12 con Embryovet (`pf-2dic-1…6`, presentazione in
 `Eventi/Serata Mammella Embryovet 2026-12-02/presentazione/`).
