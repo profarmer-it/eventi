@@ -27,7 +27,7 @@ Pro, tolto il 19/11). Si entra con l'account di Pro Farmer di Riposa Pro
 (e-mail e password, anti-robot Cloudflare: `eventi.profarmer.it` è nel
 widget «Easy e Riposa Pro» dal 20/11/2026; dal browser interno dell'app Claude il
 controllo non passa). Il database dà i dati solo agli interni (`sono_interno()`).
-Per evento: iscritti sui posti, lista d'attesa, pranzo (con le allergie),
+Per evento: persone attese sui posti (dal 2/12/2026: ogni iscrizione vale 1 + «altri dell'azienda»; le iscrizioni della stessa azienda si raggruppano per non contare due volte chi si è iscritto col suo nome e ha anche scritto «+1»), iscrizioni, lista d'attesa, pranzo (con le allergie),
 visita, altri dell'azienda, presenti, ruoli; elenco con ricerca, filtri e
 ordine; «Segna presente» il giorno dell'evento (per gli attestati); Excel
 (CSV con «;», i testi che iniziano con = + - @ hanno una tabulazione davanti).

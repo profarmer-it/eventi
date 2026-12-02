@@ -175,11 +175,31 @@
     };
   }
 
+  /* Persone attese (Giulio, 2/12/2026): un'iscrizione con «altri dell'azienda» vale
+     1 + altri persone. Chi viene insieme spesso si iscrive comunque ognuno col suo
+     nome e risponde «+1» tutti e due: per non contarli due volte si raggruppano le
+     iscrizioni per azienda (lettere del nome, senza spazi né punteggiatura) e per
+     ogni azienda si prende il più grande fra quanti si sono iscritti e 1 + altri di
+     ciascuno. «3 o più» vale 3. Con `dove` si contano solo le iscrizioni che passano
+     il filtro (a pranzo, in visita): gli accompagnatori seguono chi li ha annunciati. */
+  function persone(righe, dove) {
+    const gruppi = {};
+    righe.filter(dove || (() => true)).forEach(x => {
+      const k = String(x.azienda || '').toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '') || ('#' + x.id);
+      const g = gruppi[k] || (gruppi[k] = { n: 0, max: 0 });
+      g.n++; g.max = Math.max(g.max, 1 + (Number(x.altri) || 0));
+    });
+    return Object.values(gruppi).reduce((t, g) => t + Math.max(g.n, g.max), 0);
+  }
+
   function numeri(e) {
     const r = iscrizioni.filter(x => x.evento === e.codice);
     const dentro = r.filter(x => !x.lista_attesa), attesa = r.filter(x => x.lista_attesa);
     return {
       r, dentro, attesa,
+      persone: persone(dentro),
+      pranzoPersone: persone(dentro, x => x.pranzo),
+      visitaPersone: persone(dentro, x => x.visita === 'si'),
       pranzo: dentro.filter(x => x.pranzo).length,
       visita: dentro.filter(x => x.visita === 'si').length,
       forse: dentro.filter(x => x.visita === 'forse').length,
@@ -193,7 +213,9 @@
 
   function testaEvento(e) {
     const n = numeri(e);
-    const liberi = e.posti != null ? Math.max(0, e.posti - n.dentro.length) : null;
+    // i posti si contano sulle persone attese, accompagnatori compresi
+    const liberi = e.posti != null ? Math.max(0, e.posti - n.persone) : null;
+    const accomp = n.persone - n.dentro.length;
     const chiuso = e.chiude_il && new Date(e.chiude_il).getTime() < Date.now();
     const oggi = new Date(e.quando).toLocaleDateString('it-IT', ROMA) === new Date().toLocaleDateString('it-IT', ROMA);
     const cartella = String(e.codice).split('-')[0];
@@ -215,12 +237,16 @@
       + '</section>';
 
     h += '<section class="numeri" aria-label="I numeri">'
-      + tile(n.dentro.length + (e.posti != null ? `<small> / ${e.posti}</small>` : ''), 'Iscritti',
-          liberi != null ? (liberi ? `restano ${liberi} ${liberi === 1 ? 'posto' : 'posti'}` : 'posti esauriti') : 'senza limite di posti', 'principale')
+      + tile(n.persone + (e.posti != null ? `<small> / ${e.posti}</small>` : ''), 'Persone attese',
+          (liberi != null ? (liberi ? `restano ${liberi} ${liberi === 1 ? 'posto' : 'posti'}` : 'posti esauriti') : 'senza limite di posti')
+          + (accomp ? ` · ${accomp} ${accomp === 1 ? 'accompagnatore' : 'accompagnatori'} senza iscrizione` : ''), 'principale')
+      + tile(n.dentro.length, n.dentro.length === 1 ? 'Iscrizione' : 'Iscrizioni', 'una per ogni nome scritto nel modulo')
       + (e.posti != null || n.attesa.length ? tile(n.attesa.length, 'Lista d’attesa', n.attesa.length ? 'oltre i posti' : 'nessuno', n.attesa.length ? 'attenzione' : '') : '')
-      + (c.pasto ? tile(n.pranzo, 'A ' + c.pasto, n.allergie ? `${n.allergie} con allergie o intolleranze` : 'nessuna allergia segnalata') : '')
-      + (c.visita ? tile(n.visita, 'In visita', n.forse ? `+ ${n.forse} forse` : '') : '')
-      + (c.dalSito ? tile(n.altri + (n.altriPiu ? '+' : ''), 'Altri dell’azienda', 'annunciati da chi si è iscritto') : '')
+      + (c.pasto ? tile(n.pranzoPersone, 'A ' + c.pasto,
+          (n.pranzoPersone > n.pranzo ? `${n.pranzo} iscrizioni + accompagnatori · ` : '')
+          + (n.allergie ? `${n.allergie} con allergie o intolleranze` : 'nessuna allergia segnalata')) : '')
+      + (c.visita ? tile(n.visitaPersone, 'In visita',
+          [n.visitaPersone > n.visita ? `${n.visita} iscrizioni + accompagnatori` : '', n.forse ? `+ ${n.forse} forse` : ''].filter(Boolean).join(' · ')) : '')
       + tile(n.presenti + `<small> / ${n.dentro.length}</small>`, 'Presenti', n.presenti ? 'per gli attestati' : 'da segnare il giorno dell’evento', 'presenti')
       + '</section>';
 
